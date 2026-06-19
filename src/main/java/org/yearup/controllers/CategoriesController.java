@@ -23,10 +23,10 @@ public class CategoriesController
     }
 
 
-
+    @GetMapping
     public List<Category> getAll() {
         // find and return all categories
-        return ;
+        return categoryService.getAllCategories();
     }
 
     // add the appropriate annotation for a get action
