@@ -5,6 +5,7 @@ import org.yearup.models.Product;
 import org.yearup.repository.ProductRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ProductService
@@ -44,18 +45,18 @@ public class ProductService
         return productRepository.save(product);
     }
 
-    public Product update(int productId, Product product)
-    {
-        Product existing = productRepository.findById(productId).orElseThrow();
-        existing.setName(product.getName());
-        existing.setPrice(product.getPrice());
-        existing.setCategoryId(product.getCategoryId());
-        existing.setDescription(product.getDescription());
-        existing.setSubCategory(product.getSubCategory());
-        existing.setFeatured(product.isFeatured());
-        existing.setImageUrl(product.getImageUrl());
-        existing.setStock(product.getStock());
-        return productRepository.save(existing);
+    public Optional<Product> update(int productId, Product product) {
+        return productRepository.findById(productId).map(existing -> {
+            existing.setName(product.getName());
+            existing.setPrice(product.getPrice());
+            existing.setCategoryId(product.getCategoryId());
+            existing.setDescription(product.getDescription());
+            existing.setSubCategory(product.getSubCategory());
+            existing.setFeatured(product.isFeatured());
+            existing.setImageUrl(product.getImageUrl());
+            existing.setStock(product.getStock());
+            return productRepository.save(existing);
+        });
     }
 
     public void delete(int productId)
