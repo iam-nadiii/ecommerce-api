@@ -37,8 +37,7 @@ public class ShoppingCartService
         return cart;
     }
 
-    public ShoppingCart addProduct(int userId, int productId)
-    {
+    public ShoppingCart addProduct(int userId, int productId) {
         // check if product already exists in cart
         CartItem existing = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
 
