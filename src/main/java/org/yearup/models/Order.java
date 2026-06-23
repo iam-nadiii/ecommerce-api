@@ -16,8 +16,8 @@ public class Order {
     @Column(name = "user_id")
     private int userId;
 
-    @Column(name = "datetime")
-    private LocalDateTime dateTime;
+    @Column(name = "date")
+    private LocalDateTime date;
 
     @Column(name = "address")
     private String address;
@@ -50,12 +50,12 @@ public class Order {
         this.userId = userId;
     }
 
-    public LocalDateTime getDateTime() {
-        return dateTime;
+    public LocalDateTime getDate() {
+        return date;
     }
 
-    public void setDateTime(LocalDateTime dateTime) {
-        this.dateTime = dateTime;
+    public void setDate(LocalDateTime date) {
+        this.date = date;
     }
 
     public String getAddress() {

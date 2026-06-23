@@ -30,7 +30,7 @@ public class OrderService {
 
         Order order = new Order();
         order.setUserId(userId);
-        order.setDateTime(LocalDateTime.now());
+        order.setDate(LocalDateTime.now());
         order.setAddress(profile.getAddress());
         order.setCity(profile.getCity());
         order.setState(profile.getState());
