@@ -22,4 +22,20 @@ public class ProfileService
     public Optional<Profile> getProfile(int userId){
         return profileRepository.findById(userId);
     }
-}
+
+    public Optional<Profile> updateProfile(int userId, Profile updatedProfile){
+        return profileRepository.findById(userId).map(existingProfile ->{
+                    existingProfile.setAddress(updatedProfile.getAddress());
+                    existingProfile.setCity(updatedProfile.getCity());
+                    existingProfile.setEmail(updatedProfile.getEmail());
+                    existingProfile.setState(updatedProfile.getState());
+                    existingProfile.setPhone(updatedProfile.getPhone());
+                    existingProfile.setFirstName(updatedProfile.getFirstName());
+                    existingProfile.setLastName(updatedProfile.getLastName());
+                    existingProfile.setZip(updatedProfile.getZip());
+                    return profileRepository.save(existingProfile);
+                });
+
+        }
+    }
+
