@@ -193,15 +193,21 @@ src/main/java/org/yearup/
 
 ## Error Handling
 
-The API uses a `GlobalExceptionHandler` to return clean HTTP responses:
+Errors are handled using `ResponseStatusException` in the service layer and `ResponseEntity` in the controllers:
 
 | Status | Meaning |
 |--------|---------|
 | 200 | Success |
 | 201 | Created |
 | 204 | No content |
-| 400 | Bad request (e.g. empty cart) |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not found |
+| 400 | Bad request (e.g. empty cart, validation failure) |
+| 401 | Unauthorized — invalid or missing JWT token |
+| 403 | Forbidden — insufficient role |
+| 404 | Not found — resource doesn't exist |
 | 500 | Internal server error |
+
+Examples:
+- Checking out with an empty cart returns `400 Bad Request`
+- Accessing `/cart` without a token returns `401 Unauthorized`
+- A non-admin trying to delete a product returns `403 Forbidden`
+- Looking up a category that doesn't exist returns `404 Not Found`
