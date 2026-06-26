@@ -1,7 +1,9 @@
 package org.yearup.service;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.yearup.models.Profile;
+import org.springframework.web.server.ResponseStatusException;
+import org.yearup.model.Profile;
 import org.yearup.repository.ProfileRepository;
 
 import java.util.Optional;
@@ -24,6 +26,9 @@ public class ProfileService
     }
 
     public Optional<Profile> updateProfile(int userId, Profile updatedProfile){
+        if (!profileRepository.existsById(userId))
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Profile not found");
+
         return profileRepository.findById(userId).map(existingProfile ->{
                     existingProfile.setAddress(updatedProfile.getAddress());
                     existingProfile.setCity(updatedProfile.getCity());

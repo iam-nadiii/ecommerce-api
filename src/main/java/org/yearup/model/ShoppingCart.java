@@ -1,4 +1,4 @@
-package org.yearup.models;
+package org.yearup.model;
 
 import java.util.HashMap;
 import java.util.Map;

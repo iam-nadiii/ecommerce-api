@@ -1,11 +1,11 @@
-package org.yearup.controllers;
+package org.yearup.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-import org.yearup.models.Category;
-import org.yearup.models.Product;
+import org.yearup.model.Category;
+import org.yearup.model.Product;
 import org.yearup.service.CategoryService;
 import org.yearup.service.ProductService;
 
@@ -48,8 +48,7 @@ public class CategoriesController {
     // add annotation to ensure that only an ADMIN can call this function
     @PostMapping
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public ResponseEntity<Category> addCategory(@RequestBody Category category)
-    {
+    public ResponseEntity<Category> addCategory(@RequestBody Category category) {
         return ResponseEntity.status(HttpStatus.CREATED).body(categoryService.create(category));
     }
 

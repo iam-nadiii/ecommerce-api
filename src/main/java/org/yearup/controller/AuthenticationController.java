@@ -1,4 +1,4 @@
-package org.yearup.controllers;
+package org.yearup.controller;
 
 import jakarta.validation.Valid;
 
@@ -14,13 +14,13 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
-import org.yearup.models.Profile;
+import org.yearup.model.Profile;
 import org.yearup.service.ProfileService;
 import org.yearup.service.UserService;
-import org.yearup.models.authentication.LoginDto;
-import org.yearup.models.authentication.LoginResponseDto;
-import org.yearup.models.authentication.RegisterUserDto;
-import org.yearup.models.User;
+import org.yearup.model.authentication.LoginDto;
+import org.yearup.model.authentication.LoginResponseDto;
+import org.yearup.model.authentication.RegisterUserDto;
+import org.yearup.model.User;
 import org.yearup.security.jwt.JWTFilter;
 import org.yearup.security.jwt.TokenProvider;
 

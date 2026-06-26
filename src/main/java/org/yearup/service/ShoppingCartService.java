@@ -1,10 +1,12 @@
 package org.yearup.service;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.yearup.models.CartItem;
-import org.yearup.models.Product;
-import org.yearup.models.ShoppingCart;
-import org.yearup.models.ShoppingCartItem;
+import org.springframework.web.server.ResponseStatusException;
+import org.yearup.model.CartItem;
+import org.yearup.model.Product;
+import org.yearup.model.ShoppingCart;
+import org.yearup.model.ShoppingCartItem;
 import org.yearup.repository.ShoppingCartRepository;
 
 import java.util.List;
@@ -60,12 +62,14 @@ public class ShoppingCartService
         return getByUserId(userId);
     }
 
-    public ShoppingCart updateProduct(int userId, int productId, int quantity)
-    {
-        CartItem existing = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+    public ShoppingCart updateProduct(int userId, int productId, int quantity) {
+        if (quantity <= 0)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Quantity must be greater than 0");
 
-        if (existing != null)
-        {
+        CartItem existing = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+        if (existing == null)
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not in cart");
+        if (existing != null) {
             existing.setQuantity(quantity);
             shoppingCartRepository.save(existing);
         }
@@ -73,8 +77,7 @@ public class ShoppingCartService
         return getByUserId(userId);
     }
 
-    public ShoppingCart clearCart(int userId)
-    {
+    public ShoppingCart clearCart(int userId) {
         shoppingCartRepository.deleteByUserId(userId);
         return getByUserId(userId); // returns empty cart
     }

@@ -1,7 +1,9 @@
 package org.yearup.service;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.yearup.models.Product;
+import org.springframework.web.server.ResponseStatusException;
+import org.yearup.model.Product;
 import org.yearup.repository.ProductRepository;
 
 import java.util.List;
@@ -36,7 +38,9 @@ public class ProductService
 
     public Product getById(int productId)
     {
-        return productRepository.findById(productId).orElse(null);
+
+        return productRepository.findById(productId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found"));
     }
 
     public Product create(Product product)

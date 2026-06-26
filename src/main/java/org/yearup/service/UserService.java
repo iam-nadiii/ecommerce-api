@@ -2,14 +2,13 @@ package org.yearup.service;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
-import org.yearup.models.User;
+import org.yearup.model.User;
 import org.yearup.repository.UserRepository;
 
 import java.util.List;
 
 @Service
-public class UserService
-{
+public class UserService {
     private final UserRepository userRepository;
 
     public UserService(UserRepository userRepository)
@@ -27,8 +26,8 @@ public class UserService
         return userRepository.findById(userId).orElse(null);
     }
 
-    public User getByUserName(String username)
-    {
+    public User getByUserName(String username) {
+
         return userRepository.findByUsername(username);
     }
 

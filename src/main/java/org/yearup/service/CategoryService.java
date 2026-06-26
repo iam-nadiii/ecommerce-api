@@ -1,7 +1,7 @@
 package org.yearup.service;
 
 import org.springframework.stereotype.Service;
-import org.yearup.models.Category;
+import org.yearup.model.Category;
 import org.yearup.repository.CategoryRepository;
 
 import java.util.List;
@@ -30,6 +30,7 @@ public class CategoryService {
     }
 
     public Optional<Category> update(int categoryId, Category updatedCategory) {
+
         return categoryRepository.findById(categoryId).map(existingCategory ->{
             existingCategory.setName(updatedCategory.getName());
             existingCategory.setDescription(updatedCategory.getDescription());

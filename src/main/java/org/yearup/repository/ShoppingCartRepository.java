@@ -3,7 +3,7 @@ package org.yearup.repository;
 import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-import org.yearup.models.CartItem;
+import org.yearup.model.CartItem;
 
 import java.util.List;
 
